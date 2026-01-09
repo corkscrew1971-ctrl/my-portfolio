@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corkscrew Blow | 熊本から日本を強く。</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS Variables --- */
+        :root {
+            /* Color Palette */
+            --color-primary: #2C3E50; /* Dark Blue - Trust */
+            --color-accent: #E74C3C;  /* Red - Passion */
+            --color-bg: #ECF0F1;      /* Light Gray */
+            --color-surface: #ffffff;
+            --color-text: #2C3E50;
+            --color-text-light: #7f8c8d;
+            
+            /* Spacing & Layout */
+            --max-width: 1200px;
+            --header-height: 70px;
+            --border-radius: 8px;
+            
+            /* Animation */
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* Dark Mode Override */
+        [data-theme="dark"] {
+            --color-primary: #ecf0f1;
+            --color-bg: #1a252f;      /* Darker Blue/Grey */
+            --color-surface: #2c3e50;
+            --color-text: #ecf0f1;
+            --color-text-light: #bdc3c7;
+        }
+
+        /* --- Reset & Base --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.8;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        h1, h2 {
+            letter-spacing: 0.05em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- Components --- */
+        .container {
+            width: 90%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--color-accent);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+            background-color: #c0392b;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--color-primary);
+            color: var(--color-primary);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-primary);
+            color: var(--color-bg); /* Text becomes bg color */
+        }
+        
+        [data-theme="dark"] .btn-outline:hover {
+            color: var(--color-bg); 
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--color-primary);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--color-accent);
+            font-weight: bold;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- Animation Utilities --- */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Header --- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            transition: background-color 0.3s ease;
+        }
+
+        [data-theme="dark"] .header {
+            background-color: rgba(26, 37, 47, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--color-accent);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            position: relative;
+            font-size: 0.95rem;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .theme-toggle {
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: 20px;
+            color: var(--color-primary);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-primary);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: var(--header-height);
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(44, 62, 80, 0.05) 0%, rgba(236, 240, 241, 0) 100%);
+        }
+
+        /* Abstract Background Graphic */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80vw;
+            height: 80vw;
+            border: 2px solid rgba(44, 62, 80, 0.05);
+            border-radius: 50%;
+            z-index: -1;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 55%;
+            left: 45%;
+            transform: translate(-50%, -50%);
+            width: 60vw;
+            height: 60vw;
+            border: 1px solid rgba(231, 76, 60, 0.1);
+            border-radius: 50%;
+            z-index: -1;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 20px;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            margin-bottom: 20px;
+            line-height: 1.2;
+            color: var(--color-primary);
+        }
+
+        .hero-title span {
+            display: block;
+            font-size: 0.5em;
+            color: var(--color-accent);
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: var(--color-text-light);
+            font-weight: 500;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        /* --- About Section --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .profile-card {
+            text-align: center;
+        }
+
+        .profile-img-wrapper {
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid var(--color-surface);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            background: #ddd;
+        }
+        
+        /* Placeholder for Profile Image */
+        .profile-img-wrapper svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--color-accent);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .about-description {
+            margin-bottom: 30px;
+            font-size: 1.05rem;
+        }
+
+        .strength-box {
+            background-color: var(--color-surface);
+            padding: 25px;
+            border-radius: var(--border-radius);
+            border-left: 5px solid var(--color-accent);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .strength-title {
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- Skills Section --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-card {
+            background-color: var(--color-surface);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            padding-bottom: 15px;
+        }
+
+        .skill-icon {
+            font-size: 2rem;
+            color: var(--color-accent);
+            margin-right: 15px;
+        }
+
+        .skill-list li {
+            margin-bottom: 12px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .skill-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 6px;
+            height: 6px;
+            background-color: var(--color-accent);
+            border-radius: 50%;
+        }
+        
+        .skill-detail {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+            margin-top: 2px;
+        }
+
+        /* --- Works Section --- */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .work-card {
+            background-color: var(--color-surface);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .work-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .work-image {
+            height: 220px;
+            background-color: #bdc3c7;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Generative Placeholders for Works */
+        .work-image.case1 { background: linear-gradient(135deg, #2C3E50 0%, #34495e 100%); }
+        .work-image.case2 { background: linear-gradient(135deg, #f39c12 0%, #e74c3c 100%); }
+        .work-image.case3 { background: linear-gradient(135deg, #d35400 0%, #e67e22 100%); }
+
+        .work-image::after {
+            content: 'VIEW CASE';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(44, 62, 80, 0.8);
+            display: flex;
+            align-items: center; justify-content: center;
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: 2px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .work-card:hover .work-image::after {
+            opacity: 1;
+        }
+
+        .work-content {
+            padding: 25px;
+        }
+
+        .work-cat {
+            font-size: 0.8rem;
+            color: var(--color-accent);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .work-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--color-primary);
+        }
+
+        .work-desc {
+            font-size: 0.9rem;
+            color: var(--color-text-light);
+        }
+
+        /* --- Contact Section --- */
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--color-surface);
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--color-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--color-primary);
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background-color: var(--color-accent);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background-color: #2C3E50;
+            color: #fff;
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        [data-theme="dark"] .footer {
+            background-color: #151f28;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .strength-box {
+                text-align: left;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: var(--header-height);
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - var(--header-height));
+                background-color: var(--color-surface);
+                flex-direction: column;
+                padding: 40px;
+                transition: 0.4s ease;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .contact-container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-bolt" style="color: var(--color-accent);"></i>
+                Corkscrew<span>.Blow</span>
+            </a>
+            
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#works" class="nav-link">Works</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <div class="theme-toggle" id="theme-toggle" title="テーマ切り替え">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content fade-in-up">
+            <h1 class="hero-title">
+                <span>REGAIN THE LOST 30 YEARS</span>
+                熊本から日本を強く。
+            </h1>
+            <p class="hero-subtitle">失われた30年を取り戻す。<br>企業を強くする仕組みを構築し、業務に集中出来る体制を総合的に整えます。</p>
+            <div class="hero-buttons">
+                <a href="#works" class="btn btn-primary">実績を見る</a>
+                <a href="#contact" class="btn btn-outline">お問い合わせ</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Who We Are</h2>
+            <p class="section-subtitle fade-in-up">私たちについて</p>
+            
+            <div class="about-grid">
+                <div class="profile-card fade-in-up">
+                    <div class="profile-img-wrapper">
+                        <!-- SVG Avatar -->
+                        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="200" height="200" fill="#ecf0f1"/>
+                            <circle cx="100" cy="85" r="40" fill="#2C3E50"/>
+                            <path d="M100 135 C 50 135, 20 190, 20 200 L 180 200 C 180 190, 150 135, 100 135" fill="#2C3E50"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="about-text fade-in-up">
+                    <h3>コークスクリュー・ブロー</h3>
+                    <div class="about-description">
+                        <p>はじめまして。当社は、日本、そして熊本を心から愛する企業です。<br>
+                        主に企業向けコンサルタントとして、コーポレートサイトや商品LPの制作に携わり、Webを活用した企業のキャッシュフロー改善・向上をサポートしております。</p>
+                    </div>
+
+                    <div class="strength-box">
+                        <div class="strength-title">
+                            <i class="fas fa-check-circle" style="color: var(--color-accent);"></i>
+                            当社の強み
+                        </div>
+                        <p>ただのデザイン制作にとどまりません。社会保障・助成金の活用、保険の活用および出口対策などを含め、弁護士・司法書士と連携しながら、資金繰りやビジネス課題の解決を総合的に支援いたします。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills" style="background-color: rgba(0,0,0,0.02);">
+        <div class="container">
+            <h2 class="section-title fade-in-up">My Skills</h2>
+            <p class="section-subtitle fade-in-up">技術スタック</p>
+
+            <div class="skills-grid">
+                <!-- Design -->
+                <div class="skill-card fade-in-up">
+                    <div class="skill-header">
+                        <i class="fas fa-pen-nib skill-icon"></i>
+                        <h3>Design</h3>
+                    </div>
+                    <ul class="skill-list">
+                        <li>Figma / Adobe XD<br><span class="skill-detail">ワイヤーフレーム・プロトタイプ作成</span></li>
+                        <li>Photoshop<br><span class="skill-detail">写真補正・バナー作成</span></li>
+                        <li>Illustrator<br><span class="skill-detail">ロゴ・アイコン作成</span></li>
+                    </ul>
+                </div>
+
+                <!-- Development -->
+                <div class="skill-card fade-in-up" style="transition-delay: 0.1s;">
+                    <div class="skill-header">
+                        <i class="fas fa-code skill-icon"></i>
+                        <h3>Development</h3>
+                    </div>
+                    <ul class="skill-list">
+                        <li>HTML5<br><span class="skill-detail">セマンティックなマークアップ</span></li>
+                        <li>CSS3 / SCSS<br><span class="skill-detail">Flexbox, Grid, BEM設計</span></li>
+                        <li>JavaScript<br><span class="skill-detail">DOM操作, アニメーション</span></li>
+                        <li>WordPress<br><span class="skill-detail">オリジナルテーマ作成</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Works Section -->
+    <section class="section" id="works">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Selected Works</h2>
+            <p class="section-subtitle fade-in-up">制作実績</p>
+
+            <div class="works-grid">
+                <!-- Case 1 -->
+                <article class="work-card fade-in-up">
+                    <div class="work-image case1"></div>
+                    <div class="work-content">
+                        <div class="work-cat">Corporate Site</div>
+                        <h3 class="work-title">株式会社スリー・アッパー・スペシャル</h3>
+                        <p class="work-desc">信頼感を重視したネイビー基調のデザイン。レスポンシブ対応によりスマホからの問い合わせが120%増加しました。</p>
+                    </div>
+                </article>
+
+                <!-- Case 2 -->
+                <article class="work-card fade-in-up" style="transition-delay: 0.1s;">
+                    <div class="work-image case2"></div>
+                    <div class="work-content">
+                        <div class="work-cat">Landing Page</div>
+                        <h3 class="work-title">サプリメント「レスベラトロール」</h3>
+                        <p class="work-desc">ターゲット層（全年齢女性）に響くゴールドとピンクの配色。FVの離脱率改善に大きく貢献しました。</p>
+                    </div>
+                </article>
+
+                <!-- Case 3 -->
+                <article class="work-card fade-in-up" style="transition-delay: 0.2s;">
+                    <div class="work-image case3"></div>
+                    <div class="work-content">
+                        <div class="work-cat">Store Website</div>
+                        <h3 class="work-title">カフェ「The Anchor」</h3>
+                        <p class="work-desc">暖色系で居心地の良さを表現。メニューのシズル感を引き立てるレイアウトで集客を支援。</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact" style="background-color: rgba(0,0,0,0.02);">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Get In Touch</h2>
+            <p class="section-subtitle fade-in-up">お問い合わせ</p>
+
+            <div class="contact-container fade-in-up">
+                <p style="text-align: center; margin-bottom: 30px;">
+                    コンサルティングのご依頼、お見積もり、その他ご相談はお気軽にどうぞ。<br>2営業日以内に返信いたします。
+                </p>
+                <form onsubmit="event.preventDefault(); alert('お問い合わせありがとうございます。\n（デモサイトのため送信されません）');">
+                    <div class="form-group">
+                        <label for="name" class="form-label">お名前</label>
+                        <input type="text" id="name" class="form-control" placeholder="例：熊本 太郎" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="form-label">メールアドレス</label>
+                        <input type="email" id="email" class="form-control" placeholder="例：info@corkscrew.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" class="form-label">お問い合わせ内容</label>
+                        <textarea id="message" class="form-control" placeholder="ご相談内容をご記入ください" required></textarea>
+                    </div>
+                    <div style="text-align: center;">
+                        <button type="submit" class="btn btn-primary" style="width: 100%; max-width: 300px;">送信する</button>
+                    </div>
+                </form>
+
+                <div class="social-links">
+                    <a href="#" class="social-icon" aria-label="X (Twitter)"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-icon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Corkscrew Blow. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Theme Toggle ---
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+        const themeIcon = themeToggle.querySelector('i');
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', newTheme);
+            
+            if (newTheme === 'dark') {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        });
+
+        // --- Mobile Menu ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+        const menuIcon = mobileMenuBtn.querySelector('i');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            if (navMenu.classList.contains('active')) {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-times');
+            } else {
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Close menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // --- Scroll Animation ---
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
